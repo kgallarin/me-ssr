@@ -52,6 +52,7 @@
 
 <template>
   <div
+    data-testid="paired-text"
     :class="[
       'text-shard mb-2 grid grid-cols-2 justify-items-stretch gap-4',
       computedProps.classes.container,
@@ -60,13 +61,13 @@
     <!--    text left-->
     <div class="relative flex cursor-pointer">
       <div
-        data-testid="shard-hoverable-left"
+        data-testid="hoverable-left"
         class="hover-me-baby absolute inset-0 z-10"
         @mouseover="handleMouseOverLeft"
         @mouseleave="handleMouseLeaveLeft"
       ></div>
       <motion.div
-        data-testid="shard-text-left"
+        data-testid="text-left"
         :class="[computedProps.classes.leftPair, 'font-light']"
         :style="{
           webkitTextStroke: isHoveredLeft
@@ -97,14 +98,14 @@
     <!--    text right-->
     <div class="relative flex cursor-pointer">
       <div
-        data-testid="shard-hoverable-right"
+        data-testid="hoverable-right"
         class="hover-me-baby absolute inset-0 z-50"
         @mouseover="handleMouseOverRight"
         @mouseleave="handleMouseLeaveRight"
       ></div>
 
       <motion.div
-        data-testid="shard-text-right"
+        data-testid="text-right"
         :class="[computedProps.classes.rightPair, 'font-light']"
         :style="{
           webkitTextStroke: isHoveredRight

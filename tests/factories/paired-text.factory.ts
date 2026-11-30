@@ -84,3 +84,13 @@ export const createPairedText = (
   const base = pairedTextFactorySeeder(isTemplateType);
   return defu(overrides as Partial<IPairedText>, base) as IPairedText;
 };
+
+export const createPairedTexts = (
+  quantity: number,
+  overrides?: StrictDeepPartial<IPairedText>,
+  isTemplateType: boolean = false,
+): IPairedText[] => {
+  return Array.from({ length: quantity }, (): IPairedText =>
+    createPairedText(overrides, isTemplateType),
+  );
+};
