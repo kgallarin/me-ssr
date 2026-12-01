@@ -65,10 +65,22 @@ describe('Paired Text - Unit Test Suite', (): void => {
       expect(emitted?.()).toHaveProperty('textHoverLeft');
     });
 
+    test('Unhovering text left emits correct event', async (): Promise<void> => {
+      await userEvent.unhover(pairedTextUnitPage.hoverableLeft);
+
+      expect(emitted?.()).toHaveProperty('textHoverLeave');
+    });
+
     test('Hovering text right emits correct event', async (): Promise<void> => {
       await userEvent.hover(pairedTextUnitPage.hoverableRight);
 
       expect(emitted?.()).toHaveProperty('textHoverRight');
+    });
+
+    test('Unhovering text right emits correct event', async (): Promise<void> => {
+      await userEvent.unhover(pairedTextUnitPage.hoverableRight);
+
+      expect(emitted?.()).toHaveProperty('textHoverLeave');
     });
   });
 

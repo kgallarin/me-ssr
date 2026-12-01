@@ -1,14 +1,8 @@
+import type { DeepPartial } from '#app/config';
 import type { IPairedText } from '@/types/SplitHeroAnimations.ts';
 import { faker } from '@faker-js/faker';
 import { defu } from 'defu';
 
-type StrictDeepPartial<T> = {
-  [K in keyof T]?: T[K] extends (...args: never[]) => unknown
-    ? T[K]
-    : T[K] extends object
-      ? StrictDeepPartial<T[K]>
-      : T[K];
-};
 const pairedTextFactorySeeder = (isTemplateType: boolean = false) => {
   if (isTemplateType) {
     return {
@@ -60,9 +54,9 @@ const pairedTextFactorySeeder = (isTemplateType: boolean = false) => {
     darken: faker.datatype.boolean({ probability: 0.1 }),
 
     hover: {
-      left: () => {},
-      right: () => {},
-      leave: () => {},
+      left: (): void => {},
+      right: (): void => {},
+      leave: (): void => {},
     },
 
     hoveredAny: {
@@ -78,16 +72,15 @@ const pairedTextFactorySeeder = (isTemplateType: boolean = false) => {
 };
 
 export const createPairedText = (
-  overrides?: StrictDeepPartial<IPairedText>,
+  overrides?: DeepPartial<IPairedText>,
   isTemplateType: boolean = false,
 ): IPairedText => {
-  const base = pairedTextFactorySeeder(isTemplateType);
-  return defu(overrides as Partial<IPairedText>, base) as IPairedText;
+  return defu(overrides, pairedTextFactorySeeder(isTemplateType)) as IPairedText;
 };
 
 export const createPairedTexts = (
   quantity: number,
-  overrides?: StrictDeepPartial<IPairedText>,
+  overrides?: DeepPartial<IPairedText>,
   isTemplateType: boolean = false,
 ): IPairedText[] => {
   return Array.from({ length: quantity }, (): IPairedText =>

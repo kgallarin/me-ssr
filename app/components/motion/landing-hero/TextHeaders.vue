@@ -13,6 +13,7 @@
 
 <template>
   <motion.div
+    data-testid="text-headers"
     :initial="computedProps.initial"
     :animate="computedProps.animation"
     :transition="computedProps.transition"
