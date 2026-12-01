@@ -14,7 +14,7 @@ describe('Text Header - Unit Test Suite', (): void => {
 
     pairedTextHeaders = createTextHeader();
 
-    const renderer = await renderTextHeaders({
+    await renderTextHeaders({
       props: {
         pairedTextHeaders,
       },
