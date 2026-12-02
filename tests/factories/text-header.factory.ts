@@ -43,8 +43,8 @@ const textHeaderSeeder = (isTemplateType: boolean = false): ITextHeader => {
       duration: 0.8,
       ease: 'easeOut',
     }),
-    headerClasses: '',
-    subTextClasses: '',
+    headerClasses: faker.lorem.word(),
+    subTextClasses: faker.lorem.word(),
   };
 };
 

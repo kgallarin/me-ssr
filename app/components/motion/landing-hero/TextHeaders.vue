@@ -19,6 +19,7 @@
     :transition="computedProps.transition"
   >
     <h3
+      data-testid="text-left"
       :class="[
         {
           'text-black':
@@ -30,6 +31,7 @@
       {{ computedProps.label }}
     </h3>
     <p
+      data-testid="sub-text"
       :class="[
         {
           'text-black':
