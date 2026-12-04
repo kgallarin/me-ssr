@@ -1,21 +1,18 @@
 <script setup lang="ts">
-  import { computed } from 'vue';
-
   import type { NullableAnimatedBg } from '@/types/SplitHeroAnimations.ts';
   import { motion } from 'motion-v';
 
-  const props = defineProps<{
+  defineProps<{
     config: NullableAnimatedBg;
   }>();
-
-  const computedProps = computed(() => props.config);
 </script>
 
 <template>
   <motion.div
-    :class="computedProps.bg?.classes"
-    :animate="computedProps.animation ?? {}"
-    :transition="computedProps.transition ?? {}"
-    :style="{ backgroundImage: `url(${computedProps.bg?.imagePath})` }"
+    data-testid="animated-background-image"
+    :class="config.bg?.classes"
+    :animate="config.animation ?? {}"
+    :transition="config.transition ?? {}"
+    :style="{ backgroundImage: `url(${config.bg?.imagePath})` }"
   />
 </template>
