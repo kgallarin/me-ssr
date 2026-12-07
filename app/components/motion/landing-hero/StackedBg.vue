@@ -18,9 +18,9 @@
     class="pointer-events-none absolute inset-0 z-40 h-full w-full overflow-hidden"
   >
     <animated-background-image
-      data-test-id="stacked-bg"
       v-for="animatedBg in computedStackedBgArr.stack"
       :key="animatedBg.id"
+      data-testid="stacked-bg"
       :config="{
         id: animatedBg.id,
         bg: {
