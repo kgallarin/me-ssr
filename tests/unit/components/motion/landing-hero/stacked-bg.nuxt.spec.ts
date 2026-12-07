@@ -1,11 +1,9 @@
-import {
-  createAnimatedBackground,
-  createAnimatedBackgrounds,
-} from '@/tests/factories/animated-bg.factory.ts';
+import { createAnimatedBackgrounds } from '@/tests/factories/animated-bg.factory.ts';
 import { stackedBgUnitPage } from '@/tests/unit/support/components/motion/landing-hero/stacked-bg.page.ts';
 import { renderAndInitializeStore } from '@/tests/unit/support/render.support.ts';
 import type { StackedAnimatedBg } from '@/types/SplitHeroAnimations.ts';
 import StackedBg from '@components/motion/landing-hero/StackedBg.vue';
+import type { RenderResult } from '@testing-library/vue';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 const renderStackedBg = (options = {}): Promise<RenderResult> =>
