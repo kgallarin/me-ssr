@@ -30,6 +30,10 @@ describe('Stacked Background - Unit Test Suite', (): void => {
     expect(stackedBgUnitPage.getStackedBgCointainerByIndex(0)).toBeInTheDocument();
   });
 
+  test('Renders correct count with the given props', (): void => {
+    expect(stackedBgUnitPage.stackedBgContainer.length).toEqual(2);
+  });
+
   test('Passing multiple stacked backgrounds exists in the document', (): void => {
     expect(stackedBgUnitPage.stackedBgContainer.length).toEqual(
       stackedBg.stack.length,

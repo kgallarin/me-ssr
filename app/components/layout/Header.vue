@@ -35,7 +35,7 @@
     <base-container>
       <div class="header-inner flex h-16 items-center justify-between">
         <div class="w-[36px] sm:w-[44px]">
-          <router-link data-testid="brand-logo" :to="{ name: 'home' }">
+          <router-link data-testid="brand-logo-link" :to="{ name: 'home' }">
             <animated-logo />
           </router-link>
         </div>
