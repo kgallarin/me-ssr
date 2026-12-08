@@ -6,8 +6,12 @@ export class HeaderUnitPage extends AbstractUnitPageObject {
     return this.getByTestId('base-header-nav');
   }
 
+  get headerLogoRouterLink(): HTMLElement {
+    return within(this.headerParent).getByTestId('brand-logo-link');
+  }
+
   get headerLogo(): HTMLElement {
-    return this.getByTestId('brand-logo');
+    return within(this.headerParent).getByTestId('brand-logo');
   }
 
   get themeSwitcherButton(): HTMLElement {

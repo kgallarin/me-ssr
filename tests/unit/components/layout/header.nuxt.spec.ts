@@ -22,7 +22,7 @@ describe('App header - Unit Test Suite', (): void => {
   test('Logo has the correct href attribute', async (): Promise<void> => {
     await renderAppHeader();
 
-    expect(headerUnitPage.headerLogo).toHaveAttribute('href', '/');
+    expect(headerUnitPage.headerLogoRouterLink).toHaveAttribute('href', '/');
   });
 
   test('Theme switcher emits "toggleTheme" when clicked', async (): Promise<void> => {

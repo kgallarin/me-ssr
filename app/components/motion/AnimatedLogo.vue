@@ -17,6 +17,7 @@
 
 <template>
   <div
+    data-testid="brand-logo"
     class="relative container flex h-full min-h-[44px] w-full min-w-[44px] items-center justify-center rounded-lg"
   >
     <motion.div
