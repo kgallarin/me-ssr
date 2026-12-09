@@ -34,6 +34,8 @@ export function usePagePaginationNavOnScroll(
     // extract dom
     const element = (targetEl as ComponentPublicInstance)?.$el ?? targetEl;
 
+    // infinity: When there is no target element
+    // avoid treating a missing target as already visible and keep showNavigators stuck at false
     const elementTop = element?.offsetTop ?? Infinity;
     const isElementVisible =
       verticalScrollPosition.value + window.innerHeight >= elementTop;
