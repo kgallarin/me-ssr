@@ -17,7 +17,7 @@
 
 <template>
   <!-- Previous Button -->
-  <AnimatePresence>
+  <AnimatePresence data-testid="scroll-btn-left">
     <motion.div
       v-if="isReady && prevPage && showNavigators"
       key="nav-prev"
@@ -42,7 +42,7 @@
   </AnimatePresence>
 
   <!-- Next Button -->
-  <AnimatePresence>
+  <AnimatePresence data-testid="scroll-btn-left">
     <motion.div
       v-if="isReady && nextPage && showNavigators"
       key="nav-next"

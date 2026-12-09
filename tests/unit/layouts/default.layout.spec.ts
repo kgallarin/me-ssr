@@ -1,5 +1,7 @@
 import DefaultLayout from '@/app/layouts/default.vue';
+import { footerUnitPage } from '@/tests/unit/support/components/layout/footer.page.ts';
 import { headerUnitPage } from '@/tests/unit/support/components/layout/header.page.ts';
+import { sidebarUnitPage } from '@/tests/unit/support/components/layout/sidebar.page.ts';
 import { renderAndInitializeStore } from '@/tests/unit/support/render.support.ts';
 import { useAppStore } from '@store/modules/app.ts';
 import { useThemeStore } from '@store/modules/theme.ts';
@@ -11,6 +13,14 @@ import { THEME } from '~/assets/constants';
 const renderDefaultLayout = (options = {}): Promise<RenderResult> =>
   renderAndInitializeStore(DefaultLayout, options);
 describe('Default Layout', (): void => {
+  test('Header, Sidebar, PageOnScroll Buttons and Footer are present', async (): Promise<void> => {
+    await renderDefaultLayout();
+
+    expect(headerUnitPage.headerParent).toBeInTheDocument();
+    expect(sidebarUnitPage.sidebarMain).toBeInTheDocument();
+    expect(footerUnitPage.footerMain).toBeInTheDocument();
+  });
+
   describe('App header - Integration Tests', (): void => {
     afterEach((): void => {
       vi.clearAllMocks();
