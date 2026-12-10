@@ -92,7 +92,7 @@
               :key="index - 1"
               class="list-item"
               :variants="itemVariants"
-              :while-press="{ scale: 0.95 }"
+              :while-press="{ scale: 0.85 }"
             >
               <nuxt-link
                 data-testid="sidebar-nav-link"

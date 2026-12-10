@@ -23,7 +23,11 @@
 </script>
 
 <template>
-  <motion.div :while-hover="whileHover" :while-press="whilePress">
+  <motion.div
+    data-testid="scales-on-press"
+    :while-hover="whileHover"
+    :while-press="whilePress"
+  >
     <slot />
   </motion.div>
 </template>
