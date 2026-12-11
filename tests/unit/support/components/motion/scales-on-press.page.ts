@@ -5,3 +5,5 @@ export class ScalesOnPressPage extends AbstractUnitPageObject {
     return this.getByTestId('scales-on-press');
   }
 }
+
+export const scalesOnPressPage = new ScalesOnPressPage();
