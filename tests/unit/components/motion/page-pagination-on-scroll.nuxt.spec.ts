@@ -77,7 +77,9 @@ describe('Page Pagination On Scroll - Unit Test Suite', (): void => {
 
   test('Renders both prev and next links on middle routes when ready, scrolled past given scrollY value and boundary not visible', async (): Promise<void> => {
     routeState.value = { name: 'about' };
-    scrollY.value = 600;
+
+    // verticalScrollPosition.value + window.innerHeight >= elementTop;
+    scrollY.value = 600; // 600 + 800 = 1400 >= 1400 -> visible -> hidden
 
     await renderPaginationOnScrollButtons({
       props: {
