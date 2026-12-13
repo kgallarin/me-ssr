@@ -11,6 +11,7 @@
 
 <template>
   <div
+    data-testid="base-container-main"
     class="lg:max-w-5xl"
     :class="[
       { 'shadow-bottom bg-gray-lighter': sandwich },
