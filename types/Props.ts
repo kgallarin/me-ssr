@@ -12,7 +12,7 @@ export interface Link {
   class?: string;
 }
 
-export interface BaseImageProps {
+export interface BaseImage {
   src: string;
   alt: string;
   showLoader?: boolean;

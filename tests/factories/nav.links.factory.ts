@@ -3,7 +3,7 @@ import type { NavLink } from '@/types/Props.ts';
 import { faker } from '@faker-js/faker';
 import { defu } from 'defu';
 
-const navLinkSeeder = (isTemplateType: boolean = false) => {
+const navLinkSeeder = (isTemplateType: boolean = false): NavLink => {
   const label = faker.word.sample(9);
 
   const faIcons = ['fa-times', 'fa-heart', 'fa-bars', 'fa-heart'];
