@@ -1,9 +1,9 @@
 <script setup lang="ts">
   import { onMounted, ref } from 'vue';
 
-  import type { BaseImageProps } from '@/types/Props.ts';
+  import type { BaseImage } from '@/types/Props.ts';
 
-  const props = withDefaults(defineProps<BaseImageProps>(), {
+  const props = withDefaults(defineProps<BaseImage>(), {
     src: '',
     alt: '',
     showLoader: true,
@@ -49,6 +49,7 @@
   >
     <div
       v-if="(!isLoaded || !props.src) && props.showLoader"
+      data-testid="skeleton-main"
       class="skeleton absolute inset-0 z-10 w-full"
       :class="props.rounded"
     />
@@ -56,6 +57,7 @@
     <NuxtImg
       v-if="props.src"
       ref="imgRef"
+      data-testid="image-main"
       :src="props.src"
       :alt="props.alt"
       class="w-full"
