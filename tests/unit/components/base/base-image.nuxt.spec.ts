@@ -45,4 +45,17 @@ describe('Base Image - Unit Test Suite', (): void => {
     await fireEvent.load(baseImagePage.imageMain);
     expect(baseImagePage.querySkeletonAnimation).not.toBeInTheDocument();
   });
+
+  test('Image tag correctly has classes from the prop', (): void => {
+    expect(baseImagePage.imageMain).toHaveClass(baseImage.imageClass!);
+  });
+
+  test('Container has correct classes from the prop', (): void => {
+    expect(baseImagePage.mainContainer).toHaveClass(baseImage.imageContainerClass!);
+  });
+
+  test('Both container and image tag has props.rounded class', (): void => {
+    expect(baseImagePage.mainContainer).toHaveClass(baseImage.rounded!);
+    expect(baseImagePage.imageMain).toHaveClass(baseImage.rounded!);
+  });
 });
