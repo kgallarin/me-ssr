@@ -46,6 +46,23 @@ describe('Base Image - Unit Test Suite', (): void => {
     expect(baseImagePage.querySkeletonAnimation).not.toBeInTheDocument();
   });
 
+  test('Skeleton loader not showing either when "imgRef.value is true"', async (): Promise<void> => {
+    const imgElmSpy = vi
+      .spyOn(HTMLImageElement.prototype, 'complete', 'get')
+      .mockReturnValue(true);
+
+    await renderBaseImage({
+      props: {
+        ...baseImage,
+        showLoader: false,
+      },
+    });
+
+    expect(baseImagePage.querySkeletonAnimation).not.toBeInTheDocument();
+
+    imgElmSpy.mockRestore();
+  });
+
   test('Image tag correctly has classes from the prop', (): void => {
     expect(baseImagePage.imageMain).toHaveClass(baseImage.imageClass!);
   });
