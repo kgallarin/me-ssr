@@ -10,12 +10,16 @@ export class BaseInputPage extends AbstractUnitPageObject {
     return within(this.mainContainer).getByTestId('input-label');
   }
 
-  getTextarea(): HTMLElement {
+  get textareaInput(): HTMLElement {
     return within(this.mainContainer).getByTestId('input-textarea');
   }
 
-  getTextInput(): HTMLElement {
+  get textInput(): HTMLElement {
     return within(this.mainContainer).getByTestId('input-text');
+  }
+
+  get inputError(): HTMLElement {
+    return within(this.mainContainer).getByTestId('input-error');
   }
 }
 
