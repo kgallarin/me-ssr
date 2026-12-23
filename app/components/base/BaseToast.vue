@@ -43,6 +43,7 @@
   <animate-presence>
     <motion.div
       v-if="isVisible"
+      data-testid="toast-container"
       :initial="motionProps.initial"
       :animate="motionProps.animate"
       :exit="motionProps.exit"
@@ -55,9 +56,13 @@
     >
       <div
         v-if="!slots.default"
+        data-testid="toast-slot-default"
         class="flex items-center gap-4 rounded-lg px-4 py-2 text-sm font-medium text-black shadow-lg ring-1 ring-black/5"
       >
-        <div class="flex items-center justify-center shrink-0">
+        <div
+          data-testid="toast-icon"
+          class="flex items-center justify-center shrink-0"
+        >
           <fa-icon :icon="['fas', 'bolt']" class="w-4 h-4 text-yellow-400" />
         </div>
         <span class="text-xs md:text-base">
@@ -72,7 +77,7 @@
         </button>
       </div>
 
-      <slot :close="() => emit('close')" />
+      <slot data-testid="toast-slot" :close="() => emit('close')" />
     </motion.div>
   </animate-presence>
 </template>
